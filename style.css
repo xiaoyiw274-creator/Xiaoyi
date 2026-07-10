@@ -1,0 +1,63 @@
+.cwb-extension-settings .cwb-world-list {
+    max-height: 220px;
+    overflow-y: auto;
+    border: 1px solid var(--SmartThemeBorderColor, #444);
+    border-radius: 6px;
+    padding: 6px;
+    margin: 6px 0;
+}
+
+.cwb-extension-settings .cwb-world-item {
+    margin: 2px 0;
+}
+
+.cwb-extension-settings .cwb-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+}
+
+.cwb-extension-settings .cwb-current {
+    margin-top: 4px;
+}
+
+.cwb-extension-settings .cwb-current-binding {
+    margin: 4px 0 8px 0;
+    opacity: 0.9;
+}
+
+.cwb-extension-settings .cwb-chip {
+    display: inline-block;
+    padding: 1px 8px;
+    margin: 1px;
+    border-radius: 10px;
+    background-color: var(--SmartThemeQuoteColor, #3a6);
+    color: var(--SmartThemeBodyColor, #fff);
+    font-size: 0.85em;
+}
+
+.cwb-extension-settings .cwb-overview-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 6px;
+    border-bottom: 1px dashed var(--SmartThemeBorderColor, #444);
+}
+
+.cwb-extension-settings .cwb-overview-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.cwb-extension-settings .cwb-overview-info small {
+    opacity: 0.75;
+    word-break: break-all;
+}
+
+.cwb-extension-settings .cwb-empty {
+    opacity: 0.6;
+    padding: 4px;
+}
