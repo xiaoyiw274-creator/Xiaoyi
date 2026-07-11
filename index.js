@@ -1,8 +1,10 @@
 // 小翼酒馆工具箱
 // 模块一：角色世界书绑定 —— 给每张角色卡绑定一组全局世界书，切换聊天时自动启用。
 // 模块二：剧情推进选择器 —— 见 plot-driver.js。
+// 模块三：角色卡更新器 —— 见 char-updater.js。
 
 import './plot-driver.js';
+import './char-updater.js';
 
 import { extension_settings, getContext } from '../../../extensions.js';
 import { eventSource, event_types, saveSettingsDebounced } from '../../../../script.js';

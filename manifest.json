@@ -1,11 +1,11 @@
 {
-    "display_name": "小翼酒馆工具箱 (世界书绑定 + 剧情推进)",
+    "display_name": "小翼酒馆工具箱 (世界书绑定 + 剧情推进 + 卡更新)",
     "loading_order": 100,
     "requires": [],
     "optional": [],
     "js": "index.js",
     "css": "style.css",
     "author": "xiaoyiw274-creator",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "homePage": "https://github.com/xiaoyiw274-creator/Xiaoyi"
 }
