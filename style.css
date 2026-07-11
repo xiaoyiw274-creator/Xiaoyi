@@ -170,3 +170,50 @@
 #xg-overlay #xg-manual {
     padding: 6px 16px;
 }
+
+/* ---------- 角色卡更新器：网页内确认框 ---------- */
+
+#xcu-confirm {
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+#xcu-confirm .xcu-confirm-box {
+    max-width: 340px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    padding: 18px 16px;
+    border-radius: 14px;
+    background-color: var(--SmartThemeBlurTintColor, rgba(40, 40, 40, 0.97));
+    border: 1px solid var(--SmartThemeBorderColor, #555);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#xcu-confirm .xcu-confirm-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+#xcu-confirm .xcu-confirm-text {
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+#xcu-confirm .xcu-confirm-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+#xcu-confirm .xcu-confirm-buttons .menu_button {
+    padding: 8px 20px;
+}

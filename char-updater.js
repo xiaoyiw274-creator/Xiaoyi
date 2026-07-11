@@ -81,6 +81,40 @@ function normalizeCard(card) {
     return v2;
 }
 
+// ---------- 网页内确认框 ----------
+// 不用原生 confirm()：iOS 打包版的 WebView 往往没实现原生弹窗，一调用就闪退
+
+function showConfirm(title, text) {
+    return new Promise((resolve) => {
+        $('#xcu-confirm').remove();
+        const lines = String(text).split('\n').map(l => `<div>${escapeHtml(l) || '&nbsp;'}</div>`).join('');
+        const overlay = $(`
+            <div id="xcu-confirm">
+                <div class="xcu-confirm-box">
+                    <div class="xcu-confirm-title">${escapeHtml(title)}</div>
+                    <div class="xcu-confirm-text">${lines}</div>
+                    <div class="xcu-confirm-buttons">
+                        <div id="xcu-confirm-ok" class="menu_button">✅ 确定</div>
+                        <div id="xcu-confirm-cancel" class="menu_button">❌ 取消</div>
+                    </div>
+                </div>
+            </div>`);
+        $('body').append(overlay);
+        const done = (result) => { overlay.remove(); resolve(result); };
+        overlay.find('#xcu-confirm-ok').on('click', () => done(true));
+        overlay.find('#xcu-confirm-cancel').on('click', () => done(false));
+    });
+}
+
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
 // ---------- 更新 ----------
 
 function getCurrentCharacter() {
@@ -167,12 +201,12 @@ async function runUpdateFlow(file) {
         return;
     }
 
-    if (v2.name !== target.name && !confirm(`注意：新卡的角色名是「${v2.name}」，当前角色是「${target.name}」。\n确定是同一张卡的新版本吗？`)) {
-        return;
+    if (v2.name !== target.name) {
+        const sameCard = await showConfirm('角色名不一致', `新卡的角色名是「${v2.name}」，当前角色是「${target.name}」。\n确定是同一张卡的新版本吗？`);
+        if (!sameCard) return;
     }
-    if (!confirm(buildConfirmText(target, v2))) {
-        return;
-    }
+    const ok = await showConfirm('更新角色卡', buildConfirmText(target, v2));
+    if (!ok) return;
 
     try {
         const avatar = target.avatar;
@@ -194,7 +228,13 @@ function ensureFileInput() {
     input.on('change', async function () {
         const file = this.files?.[0];
         $(this).val('');
-        if (file) await runUpdateFlow(file);
+        if (!file) return;
+        try {
+            await runUpdateFlow(file);
+        } catch (err) {
+            console.error(`[${MODULE_NAME}]`, err);
+            toastr.error(String(err?.message ?? err), '角色卡更新出错');
+        }
     });
 }
 
