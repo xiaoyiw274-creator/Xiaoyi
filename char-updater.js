@@ -153,18 +153,10 @@ async function updateCharacter(target, v2) {
     }
 }
 
-async function refreshAfterUpdate(avatar) {
-    const ctx = getContext();
+async function refreshAfterUpdate() {
+    // 只刷新角色列表，不自动重载当前聊天——
+    // 某些打包版后端（如 TauriTavern）在聊天重载时会触发游标校验 bug 导致闪退
     await getCharacters();
-    // 名字可能变了导致列表顺序变化，按头像文件名重新定位并选中，刷新界面状态
-    try {
-        const newId = ctx.characters.findIndex(c => c.avatar === avatar);
-        if (newId !== -1 && typeof ctx.selectCharacterById === 'function') {
-            await ctx.selectCharacterById(newId);
-        }
-    } catch (err) {
-        console.warn(`[${MODULE_NAME}] 重新选中角色失败（不影响更新结果）`, err);
-    }
 }
 
 function buildConfirmText(target, v2) {
@@ -209,10 +201,9 @@ async function runUpdateFlow(file) {
     if (!ok) return;
 
     try {
-        const avatar = target.avatar;
         await updateCharacter(target, v2);
-        await refreshAfterUpdate(avatar);
-        toastr.success(`「${v2.name}」已更新到新版本，聊天记录未受影响。\n（头像图片不变，要换图可在角色编辑页点头像更换）`, '角色卡更新', { timeOut: 6000 });
+        await refreshAfterUpdate();
+        toastr.success(`「${v2.name}」已更新到新版本，聊天记录未受影响。建议重新打开一次聊天让界面完全刷新。\n（头像图片不变，要换图可在角色编辑页点头像更换）`, '角色卡更新', { timeOut: 8000 });
     } catch (err) {
         console.error(`[${MODULE_NAME}]`, err);
         toastr.error(String(err?.message ?? err), '角色卡更新失败');
