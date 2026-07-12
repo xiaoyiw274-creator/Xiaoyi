@@ -217,3 +217,42 @@
 #xcu-confirm .xcu-confirm-buttons .menu_button {
     padding: 8px 20px;
 }
+
+/* ---------- 一键搬家 ---------- */
+
+#xbk-settings .xbk-progress {
+    min-height: 1.2em;
+    margin: 4px 0;
+    opacity: 0.8;
+    font-size: 0.9em;
+}
+
+#xbk-fallback {
+    position: fixed;
+    inset: 0;
+    z-index: 99998;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+#xbk-fallback .xbk-fallback-box {
+    width: 92%;
+    max-width: 500px;
+    height: 70vh;
+    padding: 14px;
+    border-radius: 14px;
+    background-color: var(--SmartThemeBlurTintColor, rgba(40, 40, 40, 0.97));
+    border: 1px solid var(--SmartThemeBorderColor, #555);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#xbk-fallback textarea {
+    flex: 1;
+    width: 100%;
+    resize: none;
+    font-size: 0.75em;
+}
