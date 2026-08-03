@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- ═══════════════════════════════════════════════════════════════
+     Yse 壳 app 离线兜底页 (offline.html) · 2026-08-03 VPS 工程师
+     替换旧版紫底蝙蝠页 (旧 prism 风格残留)。
+     Mac 工程线集成: WKWebView didFailProvisionalNavigation / didFail
+     时 loadFileURL 本页即可 —— 本页自愈: 每 3s HEAD 探测目标,
+     网络恢复自动 location.replace 回 app, 不依赖任何 native 桥。
+     自包含单文件 (柴犬 SVG 内联), 离线可渲染。
+     ═══════════════════════════════════════════════════════════════ -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yse</title>
+<style>
+  :root { --skin:#F9F6EF; --ink:#4A4240; --sub:#8C8274; --deep:#8C7A63; --hair:#EAE4D7; }
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { height:100%; }
+  body {
+    background: var(--skin);
+    color: var(--ink);
+    font-family: -apple-system, "PingFang SC", sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 18px;
+    padding: calc(env(safe-area-inset-top, 0px) + 20px) 32px calc(env(safe-area-inset-bottom, 0px) + 40px);
+    text-align: center;
+    user-select: none; -webkit-user-select: none;
+  }
+  .clawd { width: 150px; height: 150px; }
+  h1 { font-size: 17px; font-weight: 600; letter-spacing: .02em; }
+  p  { font-size: 13px; color: var(--sub); line-height: 1.7; }
+  #st { font-size: 11px; color: var(--sub); opacity: .7; min-height: 1.2em; }
+  button {
+    margin-top: 6px;
+    font: inherit; font-size: 15px;
+    color: #fff; background: var(--deep);
+    border: 0; border-radius: 22px;
+    padding: 11px 42px;
+    transition: opacity .2s;
+  }
+  button:active { opacity: .75; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-15 -25 45 45" class="clawd">
+  <defs>
+    <style>
+      /* 10-Second Idle Loop — Looking Around + Scratching (no yawn) */
+      .action-body {
+        transform-origin: 7.5px 13px;
+        animation: action-body 10s infinite ease-in-out;
+      }
+
+      .breathe-anim {
+        transform-origin: 7.5px 13px;
+        animation: breathe 3.2s infinite ease-in-out;
+      }
+
+      .shadow-anim {
+        transform-origin: 7.5px 15.5px;
+        animation: shadow-action 10s infinite ease-in-out;
+      }
+
+      .arm-l {
+        transform-origin: 1px 10px;
+        animation: arm-l-idle 10s infinite ease-in-out;
+      }
+
+      .eyes-look {
+        animation: eye-track 10s infinite ease-in-out;
+      }
+
+      .eyes-blink {
+        transform-origin: 7.5px 9px;
+        animation: eye-blink 10s infinite linear;
+      }
+
+      /* --- Keyframes --- */
+
+      @keyframes breathe {
+        0%, 100% { transform: scale(1, 1) translate(0, 0); }
+        50% { transform: scale(1.02, 0.98) translate(0, 0.5px); }
+      }
+
+      @keyframes action-body {
+        0%, 8%, 25%, 30%, 40%, 45%, 60%, 100% { transform: scale(1,1) translate(0,0); }
+        /* Look Right */
+        12%, 22% { transform: scale(1,1) translate(1px, 0); }
+        /* Look Left */
+        48%, 57% { transform: scale(1,1) translate(-1px, 0); }
+        /* Scratch Lean */
+        33%, 38% { transform: scale(1,1) translate(0.5px, 0); }
+      }
+
+      @keyframes shadow-action {
+        0%, 8%, 25%, 30%, 40%, 45%, 60%, 100% { transform: scaleX(1) translate(0,0); opacity: 0.5; }
+        12%, 22% { transform: scaleX(1) translate(1px, 0); opacity: 0.5; }
+        48%, 57% { transform: scaleX(1) translate(-1px, 0); opacity: 0.5; }
+        33%, 38% { transform: scaleX(1) translate(0.5px, 0); opacity: 0.5; }
+      }
+
+      @keyframes eye-track {
+        0%, 10%, 25%, 43%, 60%, 100% { transform: translate(0, 0); }
+        12%, 22% { transform: translate(3px, 0); }  /* Look Right */
+        48%, 57% { transform: translate(-3px, 0); }  /* Look Left */
+      }
+
+      @keyframes eye-blink {
+        0%, 3%, 7%, 18%, 22%, 47%, 51%, 78%, 82%, 100% { transform: scaleY(1); }
+        5%, 20%, 49%, 80% { transform: scaleY(0.1); }
+      }
+
+      @keyframes arm-l-idle {
+        0%, 30% { transform: translate(0,0) rotate(0deg); }
+        /* Scratching Sequence */
+        33% { transform: translate(1px, -3px) rotate(15deg); }
+        34% { transform: translate(1.5px, -4px) rotate(35deg); }
+        35% { transform: translate(0.5px, -2.5px) rotate(0deg); }
+        36% { transform: translate(1.5px, -4px) rotate(35deg); }
+        37% { transform: translate(0.5px, -2.5px) rotate(0deg); }
+        38% { transform: translate(1.5px, -4px) rotate(35deg); }
+        39% { transform: translate(0.5px, -2.5px) rotate(0deg); }
+        42%, 100% { transform: translate(0,0) rotate(0deg); }
+      }
+    </style>
+  </defs>
+
+  <!-- Ground Shadow -->
+
+  <!-- Static Legs -->
+  <g id="legs" fill="#DE886D">
+    <rect x="3" y="12" width="1" height="3"/>
+    <rect x="5" y="12" width="1" height="3"/>
+    <rect x="9" y="12" width="1" height="3"/>
+    <rect x="11" y="12" width="1" height="3"/>
+  </g>
+
+  <!-- Animated Upper Body -->
+  <g class="action-body">
+    <g class="breathe-anim">
+      <!-- Torso -->
+      <rect id="torso" x="2" y="6" width="11" height="7" fill="#DE886D"/>
+      <!-- Left Arm (scratches) -->
+      <g class="arm-l">
+        <rect x="0" y="9" width="2" height="2" fill="#DE886D"/>
+      </g>
+      <!-- Right Arm (static) -->
+      <rect x="13" y="9" width="2" height="2" fill="#DE886D"/>
+      <!-- Eyes -->
+      <g class="eyes-look" fill="#000000">
+        <g class="eyes-blink">
+          <rect x="4" y="8" width="1" height="2"/>
+          <rect x="10" y="8" width="1" height="2"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
+
+<h1>家里信号断了一下</h1>
+<p>他还在家等你，网络一恢复就自动接上。</p>
+<div id="st">正在自动重连…</div>
+<button onclick="go(1)">现在试试</button>
+<script>
+(function () {
+  var TARGET = 'https://coolmbaby.top/ui-kh2p5tq/';
+  var st = document.getElementById('st');
+  var busy = false, n = 0;
+  window.go = function (manual) {
+    if (busy) return;
+    busy = true; n++;
+    if (manual) st.textContent = '正在敲门…';
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+    fetch(TARGET, { method: 'HEAD', cache: 'no-store', signal: ctl && ctl.signal })
+      .then(function (r) {
+        clearTimeout(t);
+        if (r.ok) { st.textContent = '到家了'; location.replace(TARGET); }
+        else { throw 0; }
+      })
+      .catch(function () {
+        clearTimeout(t);
+        st.textContent = manual ? '还没通，再等等 (第' + n + '次)' : '正在自动重连… (第' + n + '次)';
+        busy = false;
+      });
+  };
+  setInterval(function () { go(0); }, 3000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') go(0);
+  });
+  go(0);
+})();
+</script>
+</body>
+</html>
