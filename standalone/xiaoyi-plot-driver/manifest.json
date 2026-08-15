@@ -1,0 +1,11 @@
+{
+    "display_name": "🎬 剧情推进选择器 (小翼)",
+    "loading_order": 100,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "xiaoyiw274-creator",
+    "version": "1.0.0",
+    "homePage": "https://github.com/xiaoyiw274-creator/xiaoyi-plot-driver"
+}

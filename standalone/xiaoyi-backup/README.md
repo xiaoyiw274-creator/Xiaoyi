@@ -31,10 +31,13 @@ https://github.com/xiaoyiw274-creator/xiaoyi-backup
 - 还原时重名角色会自动加序号，不会覆盖新酒馆里已有的数据。
 - 如果你也在用「🌍 角色世界书绑定」，那边的绑定记录的是头像文件名，搬家后文件名变了，需要重新绑一次。
 
-## 相关插件
+## 其他四个独立插件
 
 - 🌍 角色世界书绑定：https://github.com/xiaoyiw274-creator/xiaoyi-worldbook
+- 🎬 剧情推进选择器：https://github.com/xiaoyiw274-creator/xiaoyi-plot-driver
 - 🔄 角色卡更新器：https://github.com/xiaoyiw274-creator/xiaoyi-char-updater
-- 五合一工具箱（含剧情推进选择器、断线守护）：https://github.com/xiaoyiw274-creator/Xiaoyi
+- 🛡️ 断线守护：https://github.com/xiaoyiw274-creator/xiaoyi-guardian
 
-> ⚠️ 本插件与五合一工具箱功能重复，**不要同时安装**，否则设置面板会出现两份。
+想一次全装可以用五合一工具箱：https://github.com/xiaoyiw274-creator/Xiaoyi
+
+> ⚠️ 独立版和五合一工具箱功能重复，**同一个模块不要装两遍**，否则设置面板会出现两份。

@@ -1,6 +1,6 @@
 # 小翼酒馆工具箱 (Xiaoyi ST Toolbox)
 
-SillyTavern 扩展，包含两个模块：
+SillyTavern 扩展，五合一工具箱，包含五个模块：
 
 1. **🌍 角色世界书绑定** —— 给每张角色卡绑定一组全局世界书，切换聊天时自动启用，不用每次手动重选。
 2. **🎬 剧情推进选择器** —— 一键生成几个不 OOC 的剧情走向选项，点选后用隐藏指令引导剧情，专治模型（比如 Gemini）自由发挥时的油腻走向。
@@ -19,20 +19,21 @@ SillyTavern 扩展，包含两个模块：
 
 3. 安装后刷新页面，各模块的设置都在扩展设置面板里。
 
-## 只想装其中某一个？（三个独立插件）
+## 只想装其中某一个？（五个独立插件）
 
-其中三个模块另有**独立版**，可以只装自己需要的那个，装法一样（扩展 → 安装扩展 → 粘贴链接）：
+五个模块都另有**独立版**，可以挑着装，装法一样（扩展 → 安装扩展 → 粘贴链接）：
 
 | 插件 | 安装链接 |
 | --- | --- |
 | 🌍 角色世界书绑定 | `https://github.com/xiaoyiw274-creator/xiaoyi-worldbook` |
+| 🎬 剧情推进选择器 | `https://github.com/xiaoyiw274-creator/xiaoyi-plot-driver` |
 | 🔄 角色卡更新器 | `https://github.com/xiaoyiw274-creator/xiaoyi-char-updater` |
+| 🛡️ 断线守护 | `https://github.com/xiaoyiw274-creator/xiaoyi-guardian` |
 | 📦 一键备份 / 搬家 | `https://github.com/xiaoyiw274-creator/xiaoyi-backup` |
 
-三个独立版的完整源码在本仓库的 [`standalone/`](standalone/) 目录里，各自一个文件夹，内容与对应仓库根目录一致。
+五个独立版的完整源码在本仓库的 [`standalone/`](standalone/) 目录里，各自一个文件夹，内容与对应仓库根目录一致。
 
 > ⚠️ 独立版和上面的五合一工具箱功能重复，**同一个模块不要装两遍**，否则扩展设置面板里会出现两份一样的面板。
-> 剧情推进选择器和断线守护目前只在五合一工具箱里。
 
 ---
 

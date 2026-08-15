@@ -1,0 +1,73 @@
+#xpd-panel {
+    margin: 0 5px 5px 5px;
+    padding: 8px 10px;
+    border: 1px solid var(--SmartThemeBorderColor, #444);
+    border-radius: 10px;
+    background-color: var(--SmartThemeBlurTintColor, rgba(30, 30, 30, 0.85));
+    backdrop-filter: blur(4px);
+}
+
+#xpd-panel .xpd-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+#xpd-panel .xpd-title {
+    font-weight: bold;
+    opacity: 0.9;
+}
+
+#xpd-panel .xpd-header-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+#xpd-panel .xpd-header-buttons .menu_button {
+    padding: 2px 8px;
+    font-size: 0.9em;
+}
+
+#xpd-options {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.xpd-option {
+    padding: 6px 10px;
+    border: 1px solid var(--SmartThemeBorderColor, #555);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    line-height: 1.4;
+}
+
+.xpd-option:hover {
+    background-color: var(--white20a, rgba(255, 255, 255, 0.12));
+    border-color: var(--SmartThemeQuoteColor, #3a6);
+}
+
+.xpd-loading {
+    opacity: 0.7;
+    padding: 4px;
+}
+
+.xpd-extension-settings .xpd-count {
+    width: 60px;
+    margin-left: 6px;
+}
+
+.xpd-extension-settings textarea {
+    width: 100%;
+    margin: 4px 0 8px 0;
+    font-size: 0.85em;
+}
+
+.xpd-extension-settings .xpd-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+}

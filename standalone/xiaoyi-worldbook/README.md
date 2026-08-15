@@ -45,10 +45,13 @@ https://github.com/xiaoyiw274-creator/xiaoyi-worldbook
 
 扩展管理里删除即可。设置数据存在 SillyTavern 的 `settings.json` 里（`char-worldbook-binder` 字段）。
 
-## 相关插件
+## 其他四个独立插件
 
+- 🎬 剧情推进选择器：https://github.com/xiaoyiw274-creator/xiaoyi-plot-driver
 - 🔄 角色卡更新器：https://github.com/xiaoyiw274-creator/xiaoyi-char-updater
+- 🛡️ 断线守护：https://github.com/xiaoyiw274-creator/xiaoyi-guardian
 - 📦 一键备份 / 搬家：https://github.com/xiaoyiw274-creator/xiaoyi-backup
-- 五合一工具箱（含剧情推进选择器、断线守护）：https://github.com/xiaoyiw274-creator/Xiaoyi
 
-> ⚠️ 本插件与五合一工具箱功能重复，**不要同时安装**，否则设置面板会出现两份。
+想一次全装可以用五合一工具箱：https://github.com/xiaoyiw274-creator/Xiaoyi
+
+> ⚠️ 独立版和五合一工具箱功能重复，**同一个模块不要装两遍**，否则设置面板会出现两份。

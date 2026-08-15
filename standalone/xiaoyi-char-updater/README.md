@@ -33,10 +33,13 @@ https://github.com/xiaoyiw274-creator/xiaoyi-char-updater
 - 已有的开场白消息是聊天记录的一部分，不会被改动；新开场白在**下次新建聊天**时生效。
 - 确认框是网页内自绘的，不用原生 `confirm()`——iOS 打包版酒馆的 WebView 常常一调用原生弹窗就闪退。
 
-## 相关插件
+## 其他四个独立插件
 
 - 🌍 角色世界书绑定：https://github.com/xiaoyiw274-creator/xiaoyi-worldbook
+- 🎬 剧情推进选择器：https://github.com/xiaoyiw274-creator/xiaoyi-plot-driver
+- 🛡️ 断线守护：https://github.com/xiaoyiw274-creator/xiaoyi-guardian
 - 📦 一键备份 / 搬家：https://github.com/xiaoyiw274-creator/xiaoyi-backup
-- 五合一工具箱（含剧情推进选择器、断线守护）：https://github.com/xiaoyiw274-creator/Xiaoyi
 
-> ⚠️ 本插件与五合一工具箱功能重复，**不要同时安装**，否则设置面板会出现两份。
+想一次全装可以用五合一工具箱：https://github.com/xiaoyiw274-creator/Xiaoyi
+
+> ⚠️ 独立版和五合一工具箱功能重复，**同一个模块不要装两遍**，否则设置面板会出现两份。
