@@ -17,7 +17,22 @@ SillyTavern 扩展，包含两个模块：
    https://github.com/xiaoyiw274-creator/Xiaoyi
    ```
 
-3. 安装后刷新页面，两个模块的设置都在扩展设置面板里。
+3. 安装后刷新页面，各模块的设置都在扩展设置面板里。
+
+## 只想装其中某一个？（三个独立插件）
+
+其中三个模块另有**独立版**，可以只装自己需要的那个，装法一样（扩展 → 安装扩展 → 粘贴链接）：
+
+| 插件 | 安装链接 |
+| --- | --- |
+| 🌍 角色世界书绑定 | `https://github.com/xiaoyiw274-creator/xiaoyi-worldbook` |
+| 🔄 角色卡更新器 | `https://github.com/xiaoyiw274-creator/xiaoyi-char-updater` |
+| 📦 一键备份 / 搬家 | `https://github.com/xiaoyiw274-creator/xiaoyi-backup` |
+
+三个独立版的完整源码在本仓库的 [`standalone/`](standalone/) 目录里，各自一个文件夹，内容与对应仓库根目录一致。
+
+> ⚠️ 独立版和上面的五合一工具箱功能重复，**同一个模块不要装两遍**，否则扩展设置面板里会出现两份一样的面板。
+> 剧情推进选择器和断线守护目前只在五合一工具箱里。
 
 ---
 
